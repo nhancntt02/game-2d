@@ -2,6 +2,7 @@ import { Node, UITransform, BlockInputEvents, Mask, EventTouch, tween, v3 } from
 import { HEROES, team } from './HeroData';
 import { createNode, fill, addText, createBox, createCard, onClick } from './Ui';
 import { openHeroPopup } from './HeroPopup';
+import { persistLineup } from './ItemData';
 
 const VIEW_H = 800;
 
@@ -89,6 +90,7 @@ export function openTeamScreen(parent: Node, onClose: () => void) {
                 ghost = null;
                 if (target >= 0) {
                     team[target] = id;
+                    persistLineup();
                     render();
                 }
             } else if (!scrolling && e.type === Node.EventType.TOUCH_END) {

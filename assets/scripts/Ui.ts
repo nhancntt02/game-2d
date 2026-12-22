@@ -63,3 +63,18 @@ export function onClick(node: Node, action: () => void) {
     node.addComponent(Button).transition = Button.Transition.SCALE;
     node.on(Button.EventType.CLICK, action);
 }
+
+// Ảnh biểu tượng, giữ đúng tỉ lệ trong ô size x size
+export function addIcon(parent: Node, x: number, y: number, size: number, image: string): Node {
+    const node = createNode(parent, x, y, size, size);
+    resources.load(`images/${image}/spriteFrame`, SpriteFrame, (err, frame) => {
+        if (err || !node.isValid) return;
+        const origin = frame.originalSize;
+        const scale = Math.min(size / origin.width, size / origin.height);
+        const sprite = node.addComponent(Sprite);
+        sprite.sizeMode = Sprite.SizeMode.CUSTOM;
+        sprite.spriteFrame = frame;
+        node.getComponent(UITransform)!.setContentSize(origin.width * scale, origin.height * scale);
+    });
+    return node;
+}

@@ -1,8 +1,8 @@
 import { Node, UITransform, Sprite, SpriteFrame, resources, BlockInputEvents, ScrollView, Mask } from 'cc';
 import { Hero, HEROES, StatKey } from './HeroData';
 import { heroStats, STAT_NAMES, isPercent } from './ItemData';
+import { MAX_LEVEL, getProgress, upgradeCost } from './SaveData';
 import { createNode, fill, addText, createBox, onClick } from './Ui';
-
 
 export function openHeroPopup(parent: Node, hero: Hero) {
     // Nền tối, chặn bấm xuyên xuống dưới
@@ -26,6 +26,10 @@ export function openHeroPopup(parent: Node, hero: Hero) {
         img.getComponent(UITransform)!.setContentSize(size.width * scale, size.height * scale);
     });
 
+    const { level, exp } = getProgress(hero.image);
+    const cost = upgradeCost(hero.image);
+    const isMax = level >= MAX_LEVEL;
+
     // Khung thông số cuộn được
     const W = 640, H = 420, ROW = 56;
     const panel = createNode(popup, 0, -400, W, H);
@@ -37,7 +41,8 @@ export function openHeroPopup(parent: Node, hero: Hero) {
     const stats = heroStats(HEROES.indexOf(hero));
     const rows = [
         ['Tên', hero.name],
-        ['Cấp', `${hero.cap}`],
+        ['Cấp', `${level}/${MAX_LEVEL}`],
+        ['EXP', isMax ? 'Tối đa' : `${exp}/${cost.needExp}`],
         ...(Object.keys(STAT_NAMES) as StatKey[]).map(k => {
             const unit = isPercent(k) ? '%' : '';
             const bonus = stats[k] - hero.base[k];

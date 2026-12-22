@@ -1,6 +1,6 @@
 import { Node, Label, Color, UITransform, BlockInputEvents, ScrollView, Mask } from 'cc';
 import { HEROES, team } from './HeroData';
-import { ITEMS, SLOTS, QUALITIES, STAT_NAMES, equipped, heroStats } from './ItemData';
+import { ITEMS, SLOTS, QUALITIES, STAT_NAMES, equipped, heroStats, persistLineup } from './ItemData';
 import { createNode, fill, addText, createBox, createCard, onClick } from './Ui';
 
 const VIEW_H = 780;
@@ -84,6 +84,7 @@ export function openEquipScreen(parent: Node, onClose: () => void) {
                     if (owner >= 0) equipped[owner][item.slot] = -1; // mỗi món chỉ 1 người đeo
                     equipped[selected][item.slot] = id;
                 }
+                persistLineup();
                 render();
             });
         });
