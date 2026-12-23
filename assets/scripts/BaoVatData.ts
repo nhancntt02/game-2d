@@ -10,7 +10,7 @@ export const MATERIAL_NAMES: Record<MaterialKey, string> = {
 const DROP: Record<MonsterType, MaterialKey> = { soi: 'nanh', gau: 'mong', sutu: 'bom' };
 
 // Chỉ số ghi theo phẩm Đỏ, phẩm thấp hơn nhận một phần (xem QUALITY_SCALE)
-// Hiệu ứng và duyên chưa chạy trong trận, sẽ làm ở bước sau
+// Luật của hiệu ứng và duyên trong trận nằm ở BattleLogic.ts
 export const BAOVAT_TYPES: {
     name: string; stats: Partial<Record<StatKey, number>>; effect: string; duyen: string; heroes: string[];
 }[] = [

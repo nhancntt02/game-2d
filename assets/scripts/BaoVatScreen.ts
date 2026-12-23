@@ -70,8 +70,8 @@ export function openBaoVatScreen(parent: Node, onClose: () => void) {
         const info = !worn ? [`${hero.name} chưa đeo bảo vật`]
             : [
                 `${BAOVAT_TYPES[worn.type].name}: ${BAOVAT_TYPES[worn.type].effect}`,
-                hasDuyen(worn, hero.image) ? `Kích duyên: ${BAOVAT_TYPES[worn.type].duyen}` : 'Chưa kích duyên',
-                '(hiệu ứng trong trận sẽ làm ở bước sau)',
+                worn.quality < 2 ? 'Cần phẩm Vàng trở lên mới có hiệu ứng'
+                    : hasDuyen(worn, hero.image) ? `Kích duyên: ${BAOVAT_TYPES[worn.type].duyen}` : 'Chưa kích duyên',
             ];
         info.forEach((line, i) => addText(body, 0, 60 - i * 32, line, 22));
 

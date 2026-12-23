@@ -6,7 +6,7 @@ import { addGold, addExp, setCleared } from './SaveData';
 import { rollDrops, MATERIAL_NAMES } from './BaoVatData';
 import { createNode, fill, addText, createBox, createCard, onClick, addIcon } from './Ui';
 
-interface View { node: Node; hp: Graphics; hpText: Label; width: number; dead: boolean; mana?: Graphics; }
+interface View { node: Node; hp: Graphics; hpText: Label; width: number; dead: boolean; mana?: Graphics; shade?: Node; }
 
 export function openBattleScreen(parent: Node, stageIndex: number, onClose: () => void) {
     const stage = STAGES[stageIndex];
@@ -60,7 +60,12 @@ export function openBattleScreen(parent: Node, stageIndex: number, onClose: () =
         if (unit.hp <= 0 && !view.dead) {
             view.dead = true; // thẻ đen
             const size = view.node.getComponent(UITransform)!;
-            fill(createNode(view.node, 0, 0, size.width, size.height), size.width, size.height, '#000000', 16, 220);
+            view.shade = createNode(view.node, 0, 0, size.width, size.height);
+            fill(view.shade, size.width, size.height, '#000000', 16, 220);
+        }
+        if (unit.hp > 0 && view.dead) { // được hồi sinh
+            view.dead = false;
+            view.shade!.destroy();
         }
     }
 
@@ -113,9 +118,9 @@ export function openBattleScreen(parent: Node, stageIndex: number, onClose: () =
             count.set(e.target, n + 1);
             const at = views.get(e.target)!.node;
             if (e.type === 'hit' && e.execute) floatText(at, 'KẾT LIỄU', '#FF00AA', 40, n * 40);
-            else if (e.type === 'heal') floatText(at, `+${e.amount}`, '#58D68D', 36, n * 40);
+            else if (e.type === 'heal') floatText(at, e.revive ? `HỒI SINH +${e.amount}` : `+${e.amount}`, '#58D68D', 36, n * 40);
             else if (!e.damage) floatText(at, 'Né!', '#FFFFFF', 36, n * 40);
-            else floatText(at, `-${e.damage}`, e.crit ? '#FFD700' : '#FF6B6B', e.crit ? 52 : 36, n * 40);
+            else floatText(at, `${e.note ? e.note + ' ' : ''}-${e.damage}`, e.crit ? '#FFD700' : '#FF6B6B', e.crit ? 52 : 36, n * 40);
         });
         [...heroes, ...monsters].forEach(u => {
             drawHp(u);
